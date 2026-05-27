@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #020205;
+  --color-card-dark: rgba(10, 10, 18, 0.6);
+  --color-border-dark: rgba(255, 255, 255, 0.08);
+  --color-neon-blue: #00a3ff;
+  --color-neon-cyan: #00ffd1;
+  --color-neon-purple: #8a2be2;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    filter: drop-shadow(0 0 5px rgba(0, 163, 255, 0.3));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(0, 255, 209, 0.6));
+  }
+}
+
+:root {
+  --background: #020205;
+  --foreground: #f3f4f6;
+  --card-bg: rgba(10, 10, 18, 0.6);
+  --border-color: rgba(255, 255, 255, 0.08);
+  
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Slim Neon Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020205;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00a3ff, #8a2be2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00ffd1, #00a3ff);
+}
+
+/* Custom Glassmorphism Card style */
+.glass-card {
+  background: rgba(10, 10, 18, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 163, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 163, 255, 0.15);
+  background: rgba(12, 12, 24, 0.7);
+}
+
+.glass-nav {
+  background: rgba(2, 2, 5, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Cyber Grid Background overlay */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+/* Soft Blue Gradient Spotlights */
+.glow-spotlight-blue {
+  background: radial-gradient(circle, rgba(0, 163, 255, 0.12) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.glow-spotlight-purple {
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(0, 163, 255, 0.3);
+  color: #ffffff;
+}
+
+/* Enforce cursor pointer for all interactive clickable elements */
+a,
+button,
+select,
+option,
+input[type="submit"],
+input[type="button"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"],
+[role="button"],
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+/* Ensure child elements of cursor-pointer also inherit/use pointer cursor */
+.cursor-pointer * {
+  cursor: pointer;
+}
+
+/* Reset cursor for disabled interactive elements */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+a[disabled],
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+
+.cursor-not-allowed * {
+  cursor: not-allowed;
+}
