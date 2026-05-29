@@ -59,15 +59,30 @@ export default function Hero({ roles, personalDetails }: HeroProps) {
 
       {/* Hero Content Container */}
       <div className="max-w-4xl mx-auto z-10 flex flex-col items-center">
-        {/* Glow badge */}
+        {/* Glow badge — premium animated */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neon-blue/20 bg-neon-blue/5 text-xs font-medium text-neon-blue mb-8 tracking-wider uppercase shadow-[0_0_15px_rgba(0,163,255,0.08)]"
+          className="relative inline-flex items-center gap-2.5 px-5 py-2 rounded-full mb-8 overflow-hidden group cursor-default"
         >
-          <Sparkles className="w-3.5 h-3.5 animate-pulse text-neon-cyan" />
-          {personalDetails.heroBadge}
+          {/* Animated border gradient */}
+          <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#00a3ff,#00ffd1,#8a2be2,#00a3ff)] p-[1px] animate-[spin_6s_linear_infinite]">
+            <span className="block w-full h-full rounded-full bg-[#080812]" />
+          </span>
+          {/* Shimmer sweep */}
+          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] pointer-events-none" />
+          {/* Content */}
+          <span className="relative flex items-center gap-2.5">
+            {/* Pulsing status dot */}
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-cyan opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-cyan shadow-[0_0_6px_rgba(0,255,209,0.8)]" />
+            </span>
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase bg-gradient-to-r from-neon-blue via-neon-cyan to-neon-blue bg-clip-text text-transparent">
+              {personalDetails.heroBadge}
+            </span>
+          </span>
         </motion.div>
 
         {/* Heading */}

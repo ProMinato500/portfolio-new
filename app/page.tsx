@@ -9,7 +9,6 @@ import Certifications from '@/components/sections/Certifications';
 import Contact from '@/components/sections/Contact';
 import SidebarAgent from '@/components/SidebarAgent';
 import { getProjects, getExperiences, getCertifications, getSkills, getHeroRoles, getPersonalDetails, getAwards } from '@/lib/db/db';
-import { Terminal } from 'lucide-react';
 
 export const revalidate = 60; // Revalidate cache every 60 seconds
 
@@ -41,46 +40,33 @@ export default async function Home() {
 
       {/* Main Sections */}
       <main className="relative z-10 flex flex-col w-full">
-        {/* Hero Landing */}
+        {/* Hero Landing — transparent to show 3D background */}
         <Hero roles={roles} personalDetails={personalDetails} />
 
-        {/* Professional Summary & Skills Dashboard */}
-        <About skills={skills} personalDetails={personalDetails} />
+        {/* Content sections with opaque background so 3D doesn't bleed through */}
+        <div className="relative bg-[#020205]">
+          {/* Gradient fade from transparent hero into opaque sections */}
+          <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-transparent to-[#020205] -translate-y-full pointer-events-none z-10" />
 
-        {/* Experience TIMELINE/TABS */}
-        <Experience experiences={experiences} />
+          {/* Professional Summary & Skills Dashboard */}
+          <About skills={skills} personalDetails={personalDetails} />
 
-        {/* Featured Projects Grid & Modal Achievements */}
-        <Projects projects={projects} />
+          {/* Experience TIMELINE/TABS */}
+          <Experience experiences={experiences} />
 
-        {/* Certifications & Honors Awards */}
-        <Certifications certifications={certifications} awards={awards} />
+          {/* Featured Projects Grid & Modal Achievements */}
+          <Projects projects={projects} />
 
-        {/* Contact Form & Connect Information */}
-        <Contact personalDetails={personalDetails} />
+          {/* Certifications & Honors Awards */}
+          <Certifications certifications={certifications} awards={awards} />
+
+          {/* Contact Form & Connect Information */}
+          <Contact personalDetails={personalDetails} />
+        </div>
       </main>
 
       {/* AI Agent Chatbot Sidebar */}
       <SidebarAgent />
-
-      {/* Sleek Footer */}
-      <footer className="relative z-10 border-t border-white/5 py-12 px-6 bg-[#020205]/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded bg-gradient-to-r from-neon-blue to-neon-cyan flex items-center justify-center font-bold text-black text-xs select-none">
-              {initials}
-            </span>
-            <span className="font-mono text-sm text-gray-400">
-              © {new Date().getFullYear()} {personalDetails.name}. All rights reserved.
-            </span>
-          </div>
-          
-          <div className="flex items-center gap-1.5 text-xs font-mono text-gray-500">
-            <Terminal className="w-3.5 h-3.5 text-neon-blue" />
-            <span>Built with Next.js, ThreeJS, Framer Motion & NeonDB</span>
-          </div>
-        </div>
-      </footer>
     </>
   );
 }

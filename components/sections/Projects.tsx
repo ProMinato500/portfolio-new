@@ -24,11 +24,11 @@ export default function Projects({ projects }: ProjectsProps) {
     : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-24 relative px-6 max-w-6xl mx-auto">
+    <section id="projects" className="py-24 relative overflow-hidden">
       {/* Background spotlights */}
       <div className="absolute top-1/4 right-0 w-[450px] h-[450px] glow-spotlight-blue opacity-15 z-0 pointer-events-none" />
 
-      <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 px-6 max-w-6xl mx-auto">
         <div className="flex flex-col gap-2">
           <span className="text-xs font-mono uppercase tracking-widest text-neon-blue font-semibold">
             // 03. Portfolio Case Studies
@@ -59,77 +59,90 @@ export default function Projects({ projects }: ProjectsProps) {
         </div>
       </div>
 
-      {/* Projects Grid */}
-      <motion.div 
-        layout
-        className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              layout
-              key={project.title}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.4 }}
-              onClick={() => setSelectedProject(project)}
-              className="glass-card p-6 rounded-2xl flex flex-col justify-between min-h-[280px] cursor-pointer group relative overflow-hidden"
-              whileHover={{ y: -6 }}
-            >
-              {/* Card top border glow effect */}
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-neon-blue/40 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+      {/* Horizontal Scroll Container */}
+      <div className="relative z-10">
+        {/* Left edge fade */}
+        <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#020205] to-transparent z-20 pointer-events-none" />
+        {/* Right edge fade */}
+        <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#020205] to-transparent z-20 pointer-events-none" />
 
-              <div className="flex flex-col gap-4">
-                {/* Category & Badge */}
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono tracking-widest text-neon-cyan uppercase">
-                    {project.category}
+        <div
+          className="flex gap-6 overflow-x-auto px-6 pt-4 pb-4 scroll-smooth projects-scroll"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {/* Left spacer to align first card with max-w-6xl content */}
+          <div className="shrink-0 w-[max(0px,calc((100vw-72rem)/2))]" />
+
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                layout
+                key={project.title}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4 }}
+                onClick={() => setSelectedProject(project)}
+                className="glass-card p-6 rounded-2xl flex flex-col justify-between min-h-[300px] w-[340px] shrink-0 cursor-pointer group relative overflow-hidden"
+                whileHover={{ y: -6 }}
+              >
+                {/* Card top border glow effect */}
+                <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-neon-blue/40 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+
+                <div className="flex flex-col gap-4">
+                  {/* Category & Badge */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono tracking-widest text-neon-cyan uppercase">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <div>
+                    <h3 className="text-lg font-bold text-white tracking-wide group-hover:text-neon-blue transition-colors duration-300 flex items-center gap-1.5">
+                      {project.title}
+                    </h3>
+                    <span className="text-[11px] font-mono text-gray-400 mt-1 block">
+                      {project.company}
+                    </span>
+                  </div>
+
+                  {/* Short Description */}
+                  <p className="text-sm text-gray-400 font-light leading-relaxed line-clamp-3">
+                    {project.description}
+                  </p>
+                </div>
+
+                {/* Tags & Action Row */}
+                <div className="mt-6">
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded bg-white/5 border border-white/5 text-[10px] font-mono text-gray-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                    {project.tags.length > 3 && (
+                      <span className="px-2 py-0.5 rounded bg-white/5 border border-white/5 text-[10px] font-mono text-gray-500">
+                        +{project.tags.length - 3} more
+                      </span>
+                    )}
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-neon-blue hover:text-neon-cyan transition-colors">
+                    View Achievements <ChevronRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
 
-                {/* Title */}
-                <div>
-                  <h3 className="text-lg font-bold text-white tracking-wide group-hover:text-neon-blue transition-colors duration-300 flex items-center gap-1.5">
-                    {project.title}
-                  </h3>
-                  <span className="text-[11px] font-mono text-gray-400 mt-1 block">
-                    {project.company}
-                  </span>
-                </div>
-
-                {/* Short Description */}
-                <p className="text-sm text-gray-400 font-light leading-relaxed line-clamp-3">
-                  {project.description}
-                </p>
-              </div>
-
-              {/* Tags & Action Row */}
-              <div className="mt-6">
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 rounded bg-white/5 border border-white/5 text-[10px] font-mono text-gray-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  {project.tags.length > 3 && (
-                    <span className="px-2 py-0.5 rounded bg-white/5 border border-white/5 text-[10px] font-mono text-gray-500">
-                      +{project.tags.length - 3} more
-                    </span>
-                  )}
-                </div>
-
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-neon-blue hover:text-neon-cyan transition-colors">
-                  View Achievements <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+          {/* Right spacer */}
+          <div className="shrink-0 w-[max(0px,calc((100vw-72rem)/2))]" />
+        </div>
+      </div>
 
       {/* Expanded Modal Overlay */}
       <AnimatePresence>

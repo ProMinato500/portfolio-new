@@ -103,11 +103,11 @@ export default function Background3D() {
   }, []);
 
   if (!mounted) {
-    return <div className="absolute inset-0 bg-[#020205]" />;
+    return <div className="fixed inset-0 bg-[#020205]" />;
   }
 
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+    <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
       {/* Background gradients overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#020205] via-[#020205]/40 to-[#020205] z-10" />
       <div className="absolute top-1/4 left-1/4 w-[35rem] h-[35rem] rounded-full glow-spotlight-blue z-0 opacity-40 animate-pulse-glow" />
