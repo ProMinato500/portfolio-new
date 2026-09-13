@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Terminal, Sparkles, FileText } from 'lucide-react';
 
 import { PersonalDetails } from '@/lib/db/schema';
+import { RESUME_DOWNLOAD_URL } from '@/lib/resume';
 
 interface HeroProps {
   roles: string[];
@@ -149,11 +150,11 @@ export default function Hero({ roles, personalDetails }: HeroProps) {
             Get In Touch
           </a>
           <a
-            href="/resume"
+            href={RESUME_DOWNLOAD_URL}
             className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-dashed border-white/15 hover:border-neon-purple/50 bg-transparent text-xs font-mono text-gray-400 hover:text-white flex items-center justify-center gap-2 transition-all duration-300"
           >
             <FileText className="w-4 h-4 text-neon-purple" />
-            Resume (PDF / Overleaf)
+            Download Resume
           </a>
         </motion.div>
       </div>
