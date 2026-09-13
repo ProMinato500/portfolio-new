@@ -58,20 +58,15 @@ export default function Header({ personalDetails }: HeaderProps) {
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
-        <a href="#hero" className="flex items-center gap-3 group">
-          {/* Animated logo icon */}
-          <span className="relative w-9 h-9 shrink-0">
-            {/* Rotating glow ring */}
-            <span className="absolute -inset-[3px] rounded-xl bg-[conic-gradient(from_var(--logo-angle),#00a3ff,#00ffd1,#8a2be2,#00a3ff)] opacity-60 blur-[3px] group-hover:opacity-100 transition-opacity duration-500 animate-[spin_4s_linear_infinite]" style={{ '--logo-angle': '0deg' } as React.CSSProperties} />
-            {/* Inner background */}
-            <span className="absolute inset-[1px] rounded-[10px] bg-[#080812]" />
-            {/* Initials */}
-            <span className="relative w-full h-full rounded-[10px] bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-cyan text-sm select-none">
+        <a href="#hero" className="flex items-center gap-3 group" aria-label={`${personalDetails.name} portfolio home`}>
+          {/* Minimal monogram: clear at every size without competing with the name. */}
+          <span className="w-9 h-9 shrink-0 rounded-lg border border-white/10 bg-white/[0.04] flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.28)] transition-colors duration-300 group-hover:border-neon-cyan/50">
+            <span className="font-mono font-semibold text-sm tracking-tight text-gray-100 select-none">
               {personalDetails.name.split(' ').map(n => n[0]).join('')}
             </span>
           </span>
           <span className="font-semibold text-lg tracking-tight text-white group-hover:text-white transition-colors duration-300">
-            {personalDetails.name.split(' ')[0]}<span className="bg-gradient-to-r from-neon-blue to-neon-cyan bg-clip-text text-transparent font-black">.</span><span className="text-neon-cyan">{personalDetails.name.split(' ').slice(1).join('')}</span>
+            {personalDetails.name.split(' ')[0]} <span className="text-neon-cyan">{personalDetails.name.split(' ').slice(1).join('')}</span>
           </span>
         </a>
 
